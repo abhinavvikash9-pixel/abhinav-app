@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AbhinavVikash App</title>
+</head>
+
+<body style="background:#0f172a; color:white; text-align:center; font-family:Arial;">
+
+<!-- LOGIN -->
+<div id="loginPage">
+    <h1>🔐 Login</h1>
+
+    <input id="loginUser" placeholder="Username"><br><br>
+    <input id="loginPass" type="password" placeholder="Password"><br><br>
+
+    <button onclick="login()">Login</button><br><br>
+    <button onclick="showSignup()">Create Account</button>
+
+    <p id="loginError" style="color:red;"></p>
+</div>
+
+<!-- SIGNUP -->
+<div id="signupPage" style="display:none;">
+    <h1>📝 Signup</h1>
+
+    <input id="signupUser" placeholder="Username"><br><br>
+    <input id="signupPass" type="password" placeholder="Password"><br><br>
+
+    <button onclick="signup()">Register</button><br><br>
+    <button onclick="showLogin()">Back to Login</button>
+
+    <p id="signupMsg"></p>
+</div>
+
+<!-- APP -->
+<div id="appPage" style="display:none;">
+    <h1>📸 AbhinavVikash Social</h1>
+
+    <textarea id="postInput" placeholder="What's on your mind?"></textarea><br>
+    <button onclick="addPost()">Post</button>
+
+    <div id="feed"></div>
+</div>
+
+<script>
+// Show pages
+function showSignup() {
+    loginPage.style.display = "none";
+    signupPage.style.display = "block";
+}
+
+function showLogin() {
+    signupPage.style.display = "none";
+    loginPage.style.display = "block";
+}
+
+// Signup
+function signup() {
+    let user = document.getElementById("signupUser").value;
+    let pass = document.getElementById("signupPass").value;
+
+    if(user && pass) {
+        localStorage.setItem(user, pass);
+        document.getElementById("signupMsg").innerText = "Account created ✅";
+    } else {
+        document.getElementById("signupMsg").innerText = "Fill all fields ❌";
+    }
+}
+
+// Login
+function login() {
+    let user = document.getElementById("loginUser").value;
+    let pass = document.getElementById("loginPass").value;
+
+    let savedPass = localStorage.getItem(user);
+
+    if(savedPass === pass) {
+        loginPage.style.display = "none";
+        appPage.style.display = "block";
+    } else {
+        document.getElementById("loginError").innerText = "Invalid login ❌";
+    }
+}
+
+// Post
+function addPost() {
+    let text = document.getElementById("postInput").value;
+
+    if(text !== "") {
+        let post = document.createElement("div");
+        post.innerText = text;
+        post.style.background = "#1e293b";
+        post.style.margin = "10px";
+        post.style.padding = "10px";
+
+        document.getElementById("feed").prepend(post);
+
+        document.getElementById("postInput").value = "";
+    }
+}
+</script>
+
+</body>
+</html>
